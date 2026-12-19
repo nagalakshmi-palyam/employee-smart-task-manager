@@ -216,7 +216,7 @@ export default function TaskCard({
                 </div>
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-2 border-t border-gray-100 pt-3.5">
+            <div className="mt-4 flex items-center justify-between gap-2 border-t border-gray-100 pt-3.5">
                 <button
                     type="button"
                     onClick={() => onToggle(task.id)}
@@ -225,21 +225,54 @@ export default function TaskCard({
                     {isCompleted ? "Mark Pending" : "Mark Completed"}
                 </button>
 
-                <button
-                    type="button"
-                    onClick={startEditing}
-                    className="rounded-lg border border-gray-200/80 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50 sm:text-sm"
-                >
-                    Edit
-                </button>
+                <div className="flex items-center gap-2">
+                    <button
+                        type="button"
+                        onClick={startEditing}
+                        aria-label="Edit task"
+                        title="Edit task"
+                        className="inline-flex items-center justify-center rounded-lg border border-gray-200/80 bg-white p-2 text-gray-600 transition hover:bg-gray-50 hover:text-gray-900"
+                    >
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="h-4 w-4"
+                        >
+                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                            <path d="m15 5 4 4" />
+                        </svg>
+                    </button>
 
-                <button
-                    type="button"
-                    onClick={() => onDelete(task.id)}
-                    className="rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 transition hover:bg-rose-100 sm:text-sm"
-                >
-                    Delete
-                </button>
+                    <button
+                        type="button"
+                        onClick={() => onDelete(task.id)}
+                        aria-label="Delete task"
+                        title="Delete task"
+                        className="inline-flex items-center justify-center rounded-lg bg-rose-50 p-2 text-rose-700 transition hover:bg-rose-100"
+                    >
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="h-4 w-4"
+                        >
+                            <path d="M3 6h18" />
+                            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                            <line x1="10" x2="10" y1="11" y2="17" />
+                            <line x1="14" x2="14" y1="11" y2="17" />
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
     );
