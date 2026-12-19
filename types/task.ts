@@ -18,7 +18,12 @@ export enum TaskPriority {
     HIGH = "High",
 }
 
-
+//To filter all the tasks
+export enum TaskFilterOption {
+    ALL = "All",
+    PENDING = "Pending",
+    COMPLETED = "Completed",
+}
 
 const newTask: Task = {
     id: crypto.randomUUID(),
@@ -28,3 +33,5 @@ const newTask: Task = {
     status: TaskStatus.PENDING,
     dueDate: "",
 };
+
+
