@@ -1,4 +1,3 @@
-"use client"
 export interface Task {
     id: string;
     title: string;
@@ -7,6 +6,7 @@ export interface Task {
     status: TaskStatus;
     dueDate: string;
 }
+
 export enum TaskStatus {
     PENDING = "Pending",
     COMPLETED = "Completed",
@@ -18,20 +18,16 @@ export enum TaskPriority {
     HIGH = "High",
 }
 
-//To filter all the tasks
+// Filter options for task list view
 export enum TaskFilterOption {
     ALL = "All",
     PENDING = "Pending",
     COMPLETED = "Completed",
 }
 
-const newTask: Task = {
-    id: crypto.randomUUID(),
-    title: "Practice React",
-    description: "Learn useState",
-    priority: TaskPriority.HIGH,
-    status: TaskStatus.PENDING,
-    dueDate: "",
-};
-
-
+export function validateTaskTitle(title: string): string {
+    if (title.trim().length < 3) {
+        return "Title must contain at least 3 characters";
+    }
+    return "";
+}

@@ -47,9 +47,9 @@ export default function TaskFilter({
                         key={filter}
                         type="button"
                         onClick={() => onFilterChange(filter)}
-                        className={`rounded-lg px-5 py-2 text-sm font-medium transition ${selectedFilter === filter
-                            ? "bg-blue-600 text-white"
-                            : "bg-white text-gray-600 hover:bg-gray-200"
+                        className={`rounded-lg px-4 py-2 text-sm font-medium transition ${selectedFilter === filter
+                            ? "bg-blue-600 text-white shadow-xs"
+                            : "border border-gray-200/80 bg-white text-gray-600 hover:bg-gray-50"
                             }`}
                     >
                         {filter}

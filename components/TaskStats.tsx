@@ -32,15 +32,15 @@ export default function TaskStats({ tasks }: TaskStatsProps) {
     ];
 
     return (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
             {stats.map((stat) => (
                 <div
                     key={stat.label}
-                    className="rounded-2xl border border-gray-200/70 bg-white p-5 shadow-xs transition-shadow hover:shadow-sm"
+                    className="rounded-2xl border border-gray-200/70 bg-white p-4 shadow-xs transition-shadow hover:shadow-sm sm:p-5"
                 >
                     <p className="text-sm font-medium text-gray-600">{stat.label}</p>
 
-                    <h2 className={`mt-3 text-3xl font-semibold tracking-tight ${stat.valueClass}`}>
+                    <h2 className={`mt-2 text-2xl font-semibold tracking-tight sm:mt-3 sm:text-3xl ${stat.valueClass}`}>
                         {stat.count}
                     </h2>
                 </div>

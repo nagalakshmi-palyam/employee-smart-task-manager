@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Task Manager
 
-## Getting Started
+A client-side task management application built with **Next.js App Router**, **React**, **TypeScript**, and **Tailwind CSS** to manage employees' daily activities without spreadsheets.
 
-First, run the development server:
+## Features
+
+- **Create Tasks (`components/TaskForm.tsx`)**: Add tasks with a required title, optional description, priority (`Low`, `Medium`, `High`), and optional due date. New tasks default to `Pending` and reset the form on submission.
+- **Validation (`types/task.ts`)**: Rejects empty, whitespace-only, or fewer than 3-character titles with an inline error message during both creation and editing.
+- **Read & Empty States (`components/TaskList.tsx`, `components/TaskCard.tsx`)**: Displays tasks in a responsive card grid keyed by `task.id` (`crypto.randomUUID()`), with distinct empty states when no tasks exist yet vs. when no tasks match the active filter/search.
+- **Update & Toggle (`components/TaskCard.tsx`, `app/page.tsx`)**: Edit task title, description, priority, and due date inline, or toggle status between `Pending` and `Completed` using immutable state updates.
+- **Delete (`components/TaskCard.tsx`, `app/page.tsx`)**: Remove any task from the list with immediate statistics recalculation.
+- **Filter & Search (`components/TaskFilter.tsx`, `app/page.tsx`)**: Filter by `All`, `Pending`, or `Completed` and search tasks by title or description.
+- **Live Statistics (`components/TaskStats.tsx`)**: Automatically derives Total, Pending, and Completed counts from React state.
+- **Responsive UI**: Works cleanly across desktop and mobile viewports.
+
+## Tech Stack
+
+- **Framework**: Next.js 16.5.3 (App Router)
+- **UI Library**: React 19.3.1
+- **Language**: TypeScript 5
+- **Styling**: Tailwind CSS 4.3.3
+- **Linting**: ESLint (`eslint-config-next`)
+
+## Installation & Run Steps
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) (or the port shown in your terminal).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Verification Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit
+npm run lint
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `app/page.tsx` — Main client page holding `tasks`, `selectedFilter`, and `searchQuery` state plus immutable CRUD handlers.
+- `app/layout.tsx` — Root layout and page metadata.
+- `app/globals.css` — Tailwind CSS v4 import and global font configuration.
+- `types/task.ts` — `Task` interface, `TaskStatus`, `TaskPriority`, `TaskFilterOption` enums, and `validateTaskTitle` helper.
+- `components/TaskStats.tsx` — Total, Pending, and Completed summary cards.
+- `components/TaskForm.tsx` — Controlled task creation form with validation.
+- `components/TaskFilter.tsx` — Search bar (title/description) and status filter buttons.
+- `components/TaskList.tsx` — Responsive grid and empty-state rendering.
+- `components/TaskCard.tsx` — Task card with status toggle, inline edit form, and delete action.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Testing & Verification
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Check | Expected Result | Status |
+| --- | --- | --- |
+| Valid title (>= 3 chars) | Task appears in list with `Pending` status and stats increment | Implemented & verified in code |
+| Empty / whitespace / < 3-char title | Inline validation error appears; no task added | Implemented & verified in code |
+| Edit task | Inline edit updates title, description, priority, and due date | Implemented & verified in code |
+| Delete task | Selected task is removed and stats recalculate | Implemented & verified in code |
+| Toggle task completion | Status switches between `Pending` and `Completed` and counts update | Implemented & verified in code |
+| Filter & search | `All` / `Pending` / `Completed` and search input filter visible tasks | Implemented & verified in code |
+| `npx tsc --noEmit` & `npm run lint` | 0 TypeScript errors and 0 ESLint errors | Verified |
 
-## Deploy on Vercel
+## Screenshots / Demo
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+_Add your local screenshot or screen recording link here before final submission._
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Known Limitations
+
+- Task state is stored in local React memory (`useState`) and resets on page reload (no backend database or `localStorage` persistence).
+- Production `next build` requires network access to `fonts.googleapis.com` when using `next/font/google` (`Geist` / `Geist_Mono`) in `app/layout.tsx`.
