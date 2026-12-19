@@ -29,6 +29,18 @@ export default function TaskForm({
     const [dueDate, setDueDate] = useState("");
     const [error, setError] = useState("");
 
+    const hasFormChanges = Boolean(
+        title || description || dueDate || priority !== TaskPriority.MEDIUM || error
+    );
+
+    const resetForm = () => {
+        setTitle("");
+        setDescription("");
+        setPriority(TaskPriority.MEDIUM);
+        setDueDate("");
+        setError("");
+    };
+
     // Step 2: Handle form submission
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -56,11 +68,7 @@ export default function TaskForm({
         onAddTask(newTask);
 
         // Step 6: Reset form
-        setTitle("");
-        setDescription("");
-        setPriority(TaskPriority.MEDIUM);
-        setDueDate("");
-        setError("");
+        resetForm();
     };
 
     // Step 7: Display form
@@ -118,7 +126,7 @@ export default function TaskForm({
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:items-end lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {/* Priority */}
                 <div>
                     <label className="mb-1 block text-xs font-medium text-gray-700">
@@ -153,13 +161,23 @@ export default function TaskForm({
                         className="w-full rounded-lg border border-gray-200/80 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                     />
                 </div>
+            </div>
 
-                {/* Submit Button */}
+            {/* Form Actions */}
+            <div className="flex flex-col gap-2 sm:flex-row">
                 <button
                     type="submit"
-                    className="w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 lg:col-span-2"
+                    className="flex-1 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
                 >
                     + Add Task
+                </button>
+                <button
+                    type="button"
+                    onClick={resetForm}
+                    disabled={!hasFormChanges}
+                    className="rounded-lg border border-gray-200/80 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                    Clear Form
                 </button>
             </div>
         </form>
