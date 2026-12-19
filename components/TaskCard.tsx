@@ -98,7 +98,11 @@ export default function TaskCard({
                             setEditError("");
                         }}
                         placeholder="Enter task title"
-                        className="w-full rounded-lg border border-gray-200/80 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                        aria-invalid={Boolean(editError)}
+                        className={`w-full rounded-lg border bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:ring-2 ${editError
+                            ? "border-red-400 focus:border-red-500 focus:ring-red-500/20"
+                            : "border-gray-200/80 focus:border-blue-500 focus:ring-blue-500/20"
+                            }`}
                     />
                     {editError && (
                         <p className="mt-1 text-xs text-red-500">{editError}</p>
@@ -171,7 +175,7 @@ export default function TaskCard({
     }
 
     return (
-        <div className="flex h-full flex-col justify-between rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs transition-shadow hover:shadow-sm">
+        <div className="flex flex-col justify-between rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs transition-shadow hover:shadow-sm">
             <div>
                 <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">

@@ -51,19 +51,24 @@ npm run lint
 
 ## Testing & Verification
 
-| Check | Expected Result | Status |
-| --- | --- | --- |
-| Valid title (>= 3 chars) | Task appears in list with `Pending` status and stats increment | Implemented & verified in code |
-| Empty / whitespace / < 3-char title | Inline validation error appears; no task added | Implemented & verified in code |
-| Edit task | Inline edit updates title, description, priority, and due date | Implemented & verified in code |
-| Delete task | Selected task is removed and stats recalculate | Implemented & verified in code |
-| Toggle task completion | Status switches between `Pending` and `Completed` and counts update | Implemented & verified in code |
-| Filter & search | `All` / `Pending` / `Completed` and search input filter visible tasks | Implemented & verified in code |
-| `npx tsc --noEmit` & `npm run lint` | 0 TypeScript errors and 0 ESLint errors | Verified |
+Verified against the running app (`http://localhost:3000`) and CLI static checks:
+
+| Test Case | Type | Expected Result | Actual Result | Status |
+| --- | --- | --- | --- | --- |
+| Empty / whitespace title (`""`, `"   "`) | Failure | Validation error appears; no task added | Displayed `"Title must contain at least 3 characters"`, marked input invalid, and kept stats at `0` | Pass |
+| Short title (`"Hi"`) | Failure | Validation error appears; no task added | Displayed `"Title must contain at least 3 characters"` and kept `Total Tasks = 0` | Pass |
+| Valid title (`"Practice React"`, `"High"`) | Success | Task appears with `Pending` status, form resets, and stats increment | Card rendered with `Pending` & `High Priority`, form reset to defaults, and stats updated (`Total: 1`, `Pending: 1`, `Completed: 0`) | Pass |
+| Edit task (`"Practice React Hooks"`, `"Medium"`) | Success | Updated title and priority appear on the card | Card updated in place to `"Practice React Hooks"` and `"Medium Priority"` | Pass |
+| Complete task (`Mark Completed`) | Success | Status updates to `Completed` and counts recalculate | Status changed to `Completed`, button changed to `Mark Pending`, and stats updated (`Total: 1`, `Pending: 0`, `Completed: 1`) | Pass |
+| Filter & search (`Pending`, `Completed`, `"Hooks"`, `"xyz"`) | Success | Matching tasks render; non-matching queries show empty state | `Completed` and `"Hooks"` showed `1 of 1 tasks shown`; `Pending` and `"xyz"` showed `"No matching tasks"` (`0 of 1 tasks shown`) | Pass |
+| Delete task | Success | Task disappears and counts reset | Card removed, `"No tasks yet"` empty state restored, and all stats returned to `0` | Pass |
+| `npx tsc --noEmit` & `npm run lint` | Static | 0 TypeScript errors and 0 ESLint errors | Completed with 0 TypeScript errors and 0 ESLint errors/warnings | Pass |
 
 ## Screenshots / Demo
 
-_Add your local screenshot or screen recording link here before final submission._
+- [Demo Recording (MP4)](./docs/demo-recording.mp4) — End-to-end walkthrough of validation, task creation, inline editing, completion toggle, filtering/search, and deletion.
+
+<video src="./docs/demo-recording.mp4" controls width="100%"></video>
 
 ## Known Limitations
 
