@@ -36,11 +36,11 @@ export default function TaskStats({ tasks }: TaskStatsProps) {
             {stats.map((stat) => (
                 <div
                     key={stat.label}
-                    className="rounded-2xl border border-gray-200/70 bg-white p-4 shadow-xs transition-shadow hover:shadow-sm sm:p-5"
+                    className="rounded-2xl border border-gray-200/70 bg-white px-4 py-3.5 shadow-xs transition-shadow hover:shadow-sm sm:px-5 sm:py-4"
                 >
                     <p className="text-sm font-medium text-gray-600">{stat.label}</p>
 
-                    <h2 className={`mt-2 text-2xl font-semibold tracking-tight sm:mt-3 sm:text-3xl ${stat.valueClass}`}>
+                    <h2 className={`mt-1.5 text-2xl font-semibold tracking-tight sm:text-3xl ${stat.valueClass}`}>
                         {stat.count}
                     </h2>
                 </div>

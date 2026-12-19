@@ -216,11 +216,11 @@ export default function TaskCard({
                 </div>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2 border-t border-gray-100 pt-4">
+            <div className="mt-4 flex flex-wrap gap-2 border-t border-gray-100 pt-3.5">
                 <button
                     type="button"
                     onClick={() => onToggle(task.id)}
-                    className="flex-1 rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-blue-700 sm:flex-none"
+                    className="flex-1 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-blue-700 sm:flex-none sm:text-sm"
                 >
                     {isCompleted ? "Mark Pending" : "Mark Completed"}
                 </button>
@@ -228,7 +228,7 @@ export default function TaskCard({
                 <button
                     type="button"
                     onClick={startEditing}
-                    className="rounded-lg border border-gray-200/80 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                    className="rounded-lg border border-gray-200/80 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50 sm:text-sm"
                 >
                     Edit
                 </button>
@@ -236,7 +236,7 @@ export default function TaskCard({
                 <button
                     type="button"
                     onClick={() => onDelete(task.id)}
-                    className="rounded-lg bg-rose-50 px-3.5 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100"
+                    className="rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 transition hover:bg-rose-100 sm:text-sm"
                 >
                     Delete
                 </button>

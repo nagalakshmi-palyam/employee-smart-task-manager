@@ -67,56 +67,57 @@ export default function TaskForm({
     return (
         <form
             onSubmit={handleSubmit}
-            className="space-y-4 rounded-2xl border border-gray-200/80 bg-white p-5 shadow-xs sm:p-6"
+            className="space-y-3 rounded-2xl border border-gray-200/80 bg-white p-4 shadow-xs sm:p-5"
         >
-
-            <h2 className="text-xl font-semibold text-gray-900">
+            <h2 className="text-base font-semibold text-gray-900">
                 Create New Task
             </h2>
 
-            {/* Task Title */}
-            <div>
-                <label className="mb-1 block text-sm font-medium text-gray-700">
-                    Task Title *
-                </label>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-1">
+                {/* Task Title */}
+                <div>
+                    <label className="mb-1 block text-xs font-medium text-gray-700">
+                        Task Title *
+                    </label>
 
-                <input
-                    type="text"
-                    value={title}
-                    onChange={(e) => {
-                        setTitle(e.target.value);
-                        setError("");
-                    }}
-                    placeholder="Enter task title"
-                    className="w-full rounded-lg border border-gray-200/80 bg-white p-3 text-gray-900 placeholder:text-gray-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
-                />
+                    <input
+                        type="text"
+                        value={title}
+                        onChange={(e) => {
+                            setTitle(e.target.value);
+                            setError("");
+                        }}
+                        placeholder="Enter task title"
+                        className="w-full rounded-lg border border-gray-200/80 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                    />
 
-                {error && (
-                    <p className="mt-1 text-sm text-red-500">
-                        {error}
-                    </p>
-                )}
+                    {error && (
+                        <p className="mt-1 text-xs text-red-500">
+                            {error}
+                        </p>
+                    )}
+                </div>
+
+                {/* Description */}
+                <div>
+                    <label className="mb-1 block text-xs font-medium text-gray-700">
+                        Description
+                    </label>
+
+                    <input
+                        type="text"
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        placeholder="Enter task description"
+                        className="w-full rounded-lg border border-gray-200/80 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                    />
+                </div>
             </div>
 
-            {/* Description */}
-            <div>
-                <label className="mb-1 block text-sm font-medium text-gray-700">
-                    Description
-                </label>
-
-                <input
-                    type="text"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Enter task description"
-                    className="w-full rounded-lg border border-gray-200/80 bg-white p-3 text-gray-900 placeholder:text-gray-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
-                />
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:items-end lg:grid-cols-2">
                 {/* Priority */}
                 <div>
-                    <label className="mb-1 block text-sm font-medium text-gray-700">
+                    <label className="mb-1 block text-xs font-medium text-gray-700">
                         Priority
                     </label>
 
@@ -125,7 +126,7 @@ export default function TaskForm({
                         onChange={(e) =>
                             setPriority(e.target.value as TaskPriority)
                         }
-                        className="w-full rounded-lg border border-gray-200/80 bg-white p-3 text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                        className="w-full rounded-lg border border-gray-200/80 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                     >
                         {Object.values(TaskPriority).map((item) => (
                             <option key={item} value={item}>
@@ -137,7 +138,7 @@ export default function TaskForm({
 
                 {/* Due Date */}
                 <div>
-                    <label className="mb-1 block text-sm font-medium text-gray-700">
+                    <label className="mb-1 block text-xs font-medium text-gray-700">
                         Due Date
                     </label>
 
@@ -145,19 +146,18 @@ export default function TaskForm({
                         type="date"
                         value={dueDate}
                         onChange={(e) => setDueDate(e.target.value)}
-                        className="w-full rounded-lg border border-gray-200/80 bg-white p-3 text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                        className="w-full rounded-lg border border-gray-200/80 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                     />
                 </div>
+
+                {/* Submit Button */}
+                <button
+                    type="submit"
+                    className="w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 lg:col-span-2"
+                >
+                    + Add Task
+                </button>
             </div>
-
-            {/* Submit Button */}
-            <button
-                type="submit"
-                className="w-full rounded-lg bg-blue-600 px-4 py-3 font-medium text-white hover:bg-blue-700"
-            >
-                + Add Task
-            </button>
-
         </form>
     );
 }
