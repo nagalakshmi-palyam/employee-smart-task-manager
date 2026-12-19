@@ -70,6 +70,18 @@ Verified against the running app (`http://localhost:3000`) and CLI static checks
 
 <video src="./docs/demo-recording.mp4" controls width="100%"></video>
 
+### Desktop Dashboard
+![Desktop dashboard with task stats, creation form, search/filter controls, and task cards](./assets/dash_board_layout.png)
+
+### Empty State
+![Empty task list state before creating tasks](./assets/empty_task_list.png)
+
+### Validation Error State
+![Inline validation error when task title is empty or under 3 characters](./assets/task_title_error.png)
+
+### Responsive Mobile Layout
+![Responsive mobile layout stacking stats, form, filters, and task cards](./assets/mobile_layout.png)
+
 ## Known Limitations
 
 - Task state is stored in local React memory (`useState`) and resets on page reload (no backend database or `localStorage` persistence).
