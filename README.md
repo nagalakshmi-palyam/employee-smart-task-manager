@@ -84,5 +84,5 @@ Verified against the running app (`http://localhost:3000`) and CLI static checks
 
 ## Known Limitations
 
-- Task state is stored in local React memory (`useState`) and resets on page reload (no backend database or `localStorage` persistence).
+- Task state is persisted per browser in `localStorage` (`smart-task-manager-tasks`) with an in-memory fallback if storage is unavailable, and does not sync across devices or users (no backend database).
 - Production `next build` requires network access to `fonts.googleapis.com` when using `next/font/google` (`Geist` / `Geist_Mono`) in `app/layout.tsx`.

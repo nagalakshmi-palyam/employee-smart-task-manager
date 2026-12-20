@@ -1,26 +1,116 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import TaskStats from "@/components/TaskStats";
 import TaskList from "@/components/TaskList";
 import TaskFilter from "@/components/TaskFilter";
 import TaskForm from "@/components/TaskForm";
 import type { TaskUpdateFields } from "@/components/TaskCard";
-import { TaskFilterOption, TaskStatus } from "@/types/task";
+import { TaskFilterOption, TaskPriority, TaskStatus } from "@/types/task";
 import type { Task } from "@/types/task";
 
+const TASKS_STORAGE_KEY = "smart-task-manager-tasks";
+const TASKS_STORAGE_EVENT = "smart-task-manager-storage";
+const EMPTY_TASKS: Task[] = [];
+
+let cachedRaw: string | null | undefined;
+let cachedTasks: Task[] = EMPTY_TASKS;
+let storageFallbackActive = false;
+
+function isValidTask(value: unknown): value is Task {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    typeof candidate.id === "string" &&
+    typeof candidate.title === "string" &&
+    typeof candidate.description === "string" &&
+    typeof candidate.dueDate === "string" &&
+    Object.values(TaskPriority).includes(candidate.priority as TaskPriority) &&
+    Object.values(TaskStatus).includes(candidate.status as TaskStatus)
+  );
+}
+
+function parseStoredTasks(raw: string | null): Task[] {
+  if (!raw) return EMPTY_TASKS;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return EMPTY_TASKS;
+    return parsed.filter(isValidTask);
+  } catch {
+    return EMPTY_TASKS;
+  }
+}
+
+function getTasksSnapshot(): Task[] {
+  if (storageFallbackActive) return cachedTasks;
+  try {
+    const raw = window.localStorage.getItem(TASKS_STORAGE_KEY);
+    if (raw !== cachedRaw) {
+      cachedRaw = raw;
+      cachedTasks = parseStoredTasks(raw);
+    }
+    return cachedTasks;
+  } catch {
+    storageFallbackActive = true;
+    return cachedTasks;
+  }
+}
+
+function getServerTasksSnapshot(): Task[] {
+  return EMPTY_TASKS;
+}
+
+function subscribeToTasks(onStoreChange: () => void): () => void {
+  const handleStorageEvent = (event: StorageEvent) => {
+    if (event.key !== null && event.key !== TASKS_STORAGE_KEY) return;
+    cachedRaw = undefined;
+    onStoreChange();
+  };
+
+  window.addEventListener("storage", handleStorageEvent);
+  window.addEventListener(TASKS_STORAGE_EVENT, onStoreChange);
+
+  return () => {
+    window.removeEventListener("storage", handleStorageEvent);
+    window.removeEventListener(TASKS_STORAGE_EVENT, onStoreChange);
+  };
+}
+
+function updateStoredTasks(updater: (previousTasks: Task[]) => Task[]): void {
+  const nextTasks = updater(getTasksSnapshot());
+  const nextRaw = JSON.stringify(nextTasks);
+  cachedTasks = nextTasks;
+
+  if (!storageFallbackActive) {
+    try {
+      window.localStorage.setItem(TASKS_STORAGE_KEY, nextRaw);
+      cachedRaw = nextRaw;
+    } catch {
+      // Keep in-memory fallback if storage is unavailable or quota is exceeded
+      storageFallbackActive = true;
+    }
+  }
+
+  window.dispatchEvent(new Event(TASKS_STORAGE_EVENT));
+}
+
 export default function Home() {
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const tasks = useSyncExternalStore(
+    subscribeToTasks,
+    getTasksSnapshot,
+    getServerTasksSnapshot
+  );
   const [selectedFilter, setSelectedFilter] =
     useState<TaskFilterOption>(TaskFilterOption.ALL);
   const [searchQuery, setSearchQuery] = useState("");
 
   const handleAddTask = (newTask: Task) => {
-    setTasks((previousTasks) => [...previousTasks, newTask]);
+    updateStoredTasks((previousTasks) => [...previousTasks, newTask]);
   };
+
   // Toggle task status
   const handleToggleTask = (taskId: string) => {
-    setTasks((previousTasks) =>
+    updateStoredTasks((previousTasks) =>
       previousTasks.map((task) =>
         task.id === taskId
           ? {
@@ -40,7 +130,7 @@ export default function Home() {
     taskId: string,
     updatedFields: TaskUpdateFields
   ) => {
-    setTasks((previousTasks) =>
+    updateStoredTasks((previousTasks) =>
       previousTasks.map((task) =>
         task.id === taskId ? { ...task, ...updatedFields } : task
       )
@@ -49,7 +139,7 @@ export default function Home() {
 
   // Delete a task
   const handleDeleteTask = (taskId: string) => {
-    setTasks((previousTasks) =>
+    updateStoredTasks((previousTasks) =>
       previousTasks.filter((task) => task.id !== taskId)
     );
   };
