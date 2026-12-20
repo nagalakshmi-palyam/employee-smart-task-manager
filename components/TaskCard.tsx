@@ -14,6 +14,7 @@ interface TaskCardProps {
     onToggle: (taskId: string) => void;
     onEdit: (taskId: string, updatedFields: TaskUpdateFields) => void;
     onDelete: (taskId: string) => void;
+    onValidationFailure?: (message: string) => void;
 }
 
 export default function TaskCard({
@@ -21,6 +22,7 @@ export default function TaskCard({
     onToggle,
     onEdit,
     onDelete,
+    onValidationFailure,
 }: TaskCardProps) {
     const [isEditing, setIsEditing] = useState(false);
     const [editTitle, setEditTitle] = useState(task.title);
@@ -67,6 +69,7 @@ export default function TaskCard({
 
         if (validationError) {
             setEditError(validationError);
+            onValidationFailure?.(`Failed to update task: ${validationError}`);
             return;
         }
 

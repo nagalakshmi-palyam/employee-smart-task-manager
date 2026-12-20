@@ -12,10 +12,12 @@ import type { Task } from "@/types/task";
 
 interface TaskFormProps {
     onAddTask: (task: Task) => void;
+    onValidationFailure?: (message: string) => void;
 }
 
 export default function TaskForm({
     onAddTask,
+    onValidationFailure,
 }: TaskFormProps) {
 
     // Step 1: Manage form values
@@ -51,6 +53,7 @@ export default function TaskForm({
 
         if (validationError) {
             setError(validationError);
+            onValidationFailure?.(`Failed to add task: ${validationError}`);
             return;
         }
 

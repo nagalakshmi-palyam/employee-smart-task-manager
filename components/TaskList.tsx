@@ -7,6 +7,7 @@ interface TaskListProps {
     onToggleTask: (taskId: string) => void;
     onEditTask: (taskId: string, updatedFields: TaskUpdateFields) => void;
     onDeleteTask: (taskId: string) => void;
+    onValidationFailure?: (message: string) => void;
 }
 
 export default function TaskList({
@@ -15,6 +16,7 @@ export default function TaskList({
     onToggleTask,
     onEditTask,
     onDeleteTask,
+    onValidationFailure,
 }: TaskListProps) {
     if (tasks.length === 0) {
         return (
@@ -40,6 +42,7 @@ export default function TaskList({
                     onToggle={onToggleTask}
                     onEdit={onEditTask}
                     onDelete={onDeleteTask}
+                    onValidationFailure={onValidationFailure}
                 />
             ))}
         </div>
